@@ -1,0 +1,6 @@
+# UI
+streamlit>=1.40,<2
+pandas>=2.0
+# Testing
+pytest>=8.0
+# Algorithm-specific libraries are added here only when a module needs one.
