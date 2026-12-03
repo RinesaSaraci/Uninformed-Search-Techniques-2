@@ -32,6 +32,7 @@ MODULES: tuple[ModuleInfo, ...] = (
         page="ui/pages/nqueens_page.py",
         summary="Vendosja e mbretëreshave në një tabelë me qeliza të bllokuara, "
         "duke përdorur kërkimin informativ A* me heuristikë.",
+        ready=True,
     ),
     ModuleInfo(
         key="sat_seating",

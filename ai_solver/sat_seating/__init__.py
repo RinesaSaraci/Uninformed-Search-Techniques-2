@@ -6,3 +6,4 @@ Planned files (to be implemented from the module specification):
     solver.py      - SAT solving procedure returning ai_solver.common.SolverResult
     decoder.py     - CNF model -> seating plan, independent solution verification
     generator.py   - reproducible instance generation (seeded)
+"""

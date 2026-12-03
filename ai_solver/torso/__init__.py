@@ -5,3 +5,4 @@ Planned files (to be implemented from the module specification):
     neighborhoods.py   - local search moves
     metaheuristics.py  - metaheuristic algorithms returning SolverResult
     generator.py       - reproducible graph instance generation (seeded)
+"""

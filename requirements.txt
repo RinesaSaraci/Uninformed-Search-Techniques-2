@@ -1,5 +1,5 @@
 # UI
-streamlit>=1.40,<2
+streamlit>=1.50,<2
 pandas>=2.0
 # Testing
 pytest>=8.0

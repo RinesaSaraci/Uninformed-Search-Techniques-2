@@ -71,11 +71,11 @@ def control_bar(key_prefix: str, disabled: bool = False) -> ControlActions:
     """Run / reset / generate-example buttons on one row."""
     c1, c2, c3, _ = st.columns([1.2, 1, 1.5, 3])
     run = c1.button("▶ Ekzekuto", type="primary", key=f"{key_prefix}.btn_run",
-                    disabled=disabled, use_container_width=True)
+                    disabled=disabled, width="stretch")
     reset = c2.button("↺ Rivendos", key=f"{key_prefix}.btn_reset",
-                      disabled=disabled, use_container_width=True)
+                      disabled=disabled, width="stretch")
     example = c3.button("🎲 Gjenero shembull", key=f"{key_prefix}.btn_example",
-                        disabled=disabled, use_container_width=True)
+                        disabled=disabled, width="stretch")
     return ControlActions(run, reset, example)
 
 
@@ -112,6 +112,31 @@ def result_summary(result: SolverResult, stat_labels: dict[str, str] | None = No
             col.metric(name, value)
 
 
+def step_navigator(n_steps: int, key: str) -> int:
+    """First / previous / slider / next / last controls. Returns the current index."""
+    idx_key = f"{key}.idx"
+    last = max(n_steps - 1, 0)
+    st.session_state[idx_key] = min(max(int(st.session_state.get(idx_key, 0)), 0), last)
+    if n_steps <= 1:
+        return 0
+
+    def go(i: int) -> None:
+        st.session_state[idx_key] = min(max(i, 0), last)
+
+    cur = st.session_state[idx_key]
+    c = st.columns([1, 1, 8, 1, 1], vertical_alignment="center")
+    c[0].button("⏮", key=f"{key}.first", on_click=go, args=(0,), disabled=cur == 0,
+                help="Hapi i parë", width="stretch")
+    c[1].button("◀", key=f"{key}.prev", on_click=go, args=(cur - 1,), disabled=cur == 0,
+                help="Hapi paraprak", width="stretch")
+    c[2].slider("Hapi", 0, last, key=idx_key, label_visibility="collapsed")
+    c[3].button("▶", key=f"{key}.next", on_click=go, args=(cur + 1,), disabled=cur == last,
+                help="Hapi pasues", width="stretch")
+    c[4].button("⏭", key=f"{key}.last", on_click=go, args=(last,), disabled=cur == last,
+                help="Hapi i fundit", width="stretch")
+    return st.session_state[idx_key]
+
+
 def trace_viewer(trace: list[TraceStep], truncated: bool = False, key: str = "trace") -> TraceStep | None:
     """Step-by-step viewer. Returns the selected step so the page can draw it."""
     if not trace:
@@ -119,16 +144,13 @@ def trace_viewer(trace: list[TraceStep], truncated: bool = False, key: str = "tr
         return None
     if truncated:
         st.caption(f"Shfaqen vetëm {len(trace)} hapat e parë (gjurma është e shkurtuar).")
-    selected = trace[0]
-    if len(trace) > 1:
-        idx = st.slider("Hapi", 0, len(trace) - 1, 0, key=f"{key}.slider")
-        selected = trace[idx]
-    st.markdown(f"**Hapi {selected.index}** · `{selected.action}` — {selected.description}")
+    selected = trace[step_navigator(len(trace), key)]
+    st.markdown(f"**Hapi {selected.index} / {len(trace) - 1}** · `{selected.action}` — {selected.description}")
     with st.expander("Të gjithë hapat"):
         st.dataframe(
             pd.DataFrame([{"#": s.index, "Veprimi": s.action, "Përshkrimi": s.description}
                           for s in trace]),
-            hide_index=True, use_container_width=True,
+            hide_index=True, width="stretch",
         )
     return selected
 
