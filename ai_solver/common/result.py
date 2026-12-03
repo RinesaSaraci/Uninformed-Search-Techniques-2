@@ -81,6 +81,7 @@ class SolverResult(Generic[T]):
     trace_truncated: bool = False
     message: str = ""
     params: dict[str, Any] = field(default_factory=dict)
+    details: dict[str, Any] = field(default_factory=dict)   # problem-specific extras
 
     @property
     def has_solution(self) -> bool:

@@ -43,6 +43,7 @@ MODULES: tuple[ModuleInfo, ...] = (
         page="ui/pages/sat_page.py",
         summary="Ulja e të ftuarve në tavolinë sipas kufizimeve, e koduar si "
         "formulë logjike në CNF dhe e zgjidhur me SAT solver.",
+        ready=True,
     ),
     ModuleInfo(
         key="killer_sudoku",

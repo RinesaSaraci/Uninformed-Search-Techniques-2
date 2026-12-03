@@ -6,7 +6,7 @@ në një aplikacion interaktiv Streamlit.
 | # | Problemi | Teknika | Statusi |
 |---|----------|---------|---------|
 | 1 | Blocked N-Queens | A* Search (4 heuristika) | ✅ gati – [raporti](docs/nqueens_report.md) |
-| 2 | SAT – Party Seating | SAT (CNF) | në zhvillim |
+| 2 | SAT – Party Seating | SAT (CNF + PySAT) | ✅ gati – [raporti](docs/sat_report.md) |
 | 3 | Killer Sudoku | Constraint Programming | në zhvillim |
 | 4 | Torso Decompositions | Metaheuristika / Local Search | në zhvillim |
 
@@ -38,7 +38,7 @@ ui/                         Ndërfaqja grafike
   theme.py                  Stili CSS
   pages/                    Një faqe për secilin modul + dashboard
 tests/                      pytest: bërthama e përbashkët, smoke test i faqeve, testet e moduleve
-scripts/                    Skripte eksperimentesh (p.sh. nqueens_benchmark.py)
+scripts/                    Skripte eksperimentesh (nqueens_benchmark.py, sat_benchmark.py)
 docs/                       Raportet e moduleve
 .streamlit/config.toml      Tema e Streamlit
 ```

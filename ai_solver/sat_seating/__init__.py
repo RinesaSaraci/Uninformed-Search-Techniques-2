@@ -1,9 +1,15 @@
-"""Party seating problem encoded as propositional SAT.
+"""Party seating problem encoded as propositional SAT and solved with PySAT.
 
-Planned files (to be implemented from the module specification):
-    model.py       - guests, seats, table layout, relations (friends/enemies, ...)
-    encoder.py     - translation of the instance into CNF clauses (DIMACS export)
-    solver.py      - SAT solving procedure returning ai_solver.common.SolverResult
-    decoder.py     - CNF model -> seating plan, independent solution verification
-    generator.py   - reproducible instance generation (seeded)
+    model.py        guests, tables, pairs; independent solution checker
+    cardinality.py  own bidirectional sequential counter + PySAT CardEnc wrappers
+    encoder.py      instance -> CNF (named clause groups), DIMACS export, decoding
+    solver.py       CDCL solving with selectors, time limit, UNSAT core extraction
+    diagnostics.py  fast necessary-condition checks (explanations, not the solver)
+    generator.py    reproducible instances and presets (SAT and UNSAT)
 """
+
+from .encoder import encode
+from .model import Guest, SeatingInstance, verify_seating
+from .solver import solve_seating
+
+__all__ = ["Guest", "SeatingInstance", "encode", "solve_seating", "verify_seating"]

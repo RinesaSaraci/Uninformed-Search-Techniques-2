@@ -1,6 +1,8 @@
 # UI
 streamlit>=1.50,<2
 pandas>=2.0
+# SAT solving (CaDiCaL, Glucose, MiniSat, cardinality encodings)
+python-sat>=1.8.dev0
 # Testing
 pytest>=8.0
 # Algorithm-specific libraries are added here only when a module needs one.
