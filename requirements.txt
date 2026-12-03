@@ -1,8 +1,13 @@
+# Exact versions the project was developed and tested with (Python 3.14).
 # UI
-streamlit>=1.50,<2
-pandas>=2.0
-# SAT solving (CaDiCaL, Glucose, MiniSat, cardinality encodings)
-python-sat>=1.8.dev0
+streamlit==1.66.1
+pandas==3.1.2
+altair==6.3.0
+# SAT solving (Glucose, MiniSat, CaDiCaL, cardinality encodings)
+python-sat==1.9.dev25
+# Torso module: vectorised best-subset hypervolume
+numpy==2.5.5
+# Experiment plots (scripts/torso_benchmark.py only)
+matplotlib==3.11.2
 # Testing
-pytest>=8.0
-# Algorithm-specific libraries are added here only when a module needs one.
+pytest==9.2.0

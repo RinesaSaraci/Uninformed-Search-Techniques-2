@@ -1,8 +1,14 @@
-"""Torso decompositions optimised with metaheuristics / local search.
+"""SpOC-3 Torso Decompositions (ESA ACT, GECCO 2024) optimised with metaheuristics.
 
-Planned files (to be implemented from the module specification):
-    model.py           - graph representation, decomposition and its evaluation
-    neighborhoods.py   - local search moves
-    metaheuristics.py  - metaheuristic algorithms returning SolverResult
-    generator.py       - reproducible graph instance generation (seeded)
+    model.py          official problem: .gr parsing, elimination, objectives, hypervolume,
+                      exact best-20-subset selection, submission JSON import/export
+    instances.py      official instances (easy/medium/hard) and the README example
+    construct.py      initial permutations (random, min-degree)
+    metaheuristics.py Hill Climbing, Simulated Annealing, Tabu Search, Genetic Algorithm
+    experiments.py    repeated runs over seeds and summary statistics
 """
+
+from .metaheuristics import ALGORITHMS, optimize
+from .model import Graph, TorsoSolution, eliminate, fitness, hypervolume, parse_gr
+
+__all__ = ["ALGORITHMS", "Graph", "TorsoSolution", "eliminate", "fitness", "hypervolume", "optimize", "parse_gr"]

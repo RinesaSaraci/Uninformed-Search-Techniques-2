@@ -1,7 +1,13 @@
-"""Killer Sudoku solved with constraint programming.
+"""Killer Sudoku solved as a CSP (own implementation).
 
-Planned files (to be implemented from the module specification):
-    model.py       - grid, cages, puzzle parsing and validation
-    cp_solver.py   - variables/domains, constraint propagation and search
-    generator.py   - reproducible puzzle generation (seeded)
+    model.py      variables/domains/constraints, parsing, validation, verification
+    csp.py        backtracking + MRV / Degree / LCV + Forward Checking / propagation
+    generator.py  random puzzles with solver-verified unique solutions
+    examples.py   fixed example configurations (generated and verified by this project)
 """
+
+from .csp import COMPARISON_CONFIGS, CSPConfig, solve
+from .model import Cage, KillerPuzzle, is_valid_solution, validate, verify_solution
+
+__all__ = ["COMPARISON_CONFIGS", "CSPConfig", "Cage", "KillerPuzzle", "is_valid_solution", "solve",
+           "validate", "verify_solution"]

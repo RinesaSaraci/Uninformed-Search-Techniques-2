@@ -19,7 +19,7 @@ st.set_page_config(
     page_title="AI Algorithms – Interactive Problem Solver",
     page_icon="🧠",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 apply_theme()
 

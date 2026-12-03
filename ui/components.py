@@ -153,10 +153,3 @@ def trace_viewer(trace: list[TraceStep], truncated: bool = False, key: str = "tr
             hide_index=True, width="stretch",
         )
     return selected
-
-
-def not_implemented_notice() -> None:
-    st.info(
-        "🚧 Ky modul është në zhvillim. Struktura dhe ndërfaqja janë gati; "
-        "algoritmi do të implementohet sipas specifikimit të problemit.",
-    )

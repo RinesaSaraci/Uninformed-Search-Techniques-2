@@ -28,13 +28,15 @@ _CSS = """
 .ai-badge.warn { background: rgba(217,119,6,.12); color: #d97706; border-color: rgba(217,119,6,.35); }
 .ai-badge.err  { background: rgba(220,38,38,.12); color: #dc2626; border-color: rgba(220,38,38,.35); }
 
-.ai-card {
-  height: 100%; padding: 1.1rem 1.2rem; border-radius: var(--ai-radius);
-  border: 1px solid rgba(128,128,128,.25); background: rgba(128,128,128,.04);
-}
-.ai-card h3 { margin: .35rem 0 .4rem 0; font-size: 1.15rem; }
-.ai-card p  { margin: 0; opacity: .85; font-size: .93rem; }
-.ai-card .ai-num { font-size: .8rem; opacity: .6; font-weight: 700; }
+.ai-module { min-height: 15.5rem; }
+.ai-module h3 { margin: .2rem 0 .1rem 0; font-size: 1.25rem; }
+.ai-module .ai-num { font-size: .75rem; opacity: .6; font-weight: 700; letter-spacing: .06em; }
+.ai-module .ai-tech { margin: 0 0 .5rem 0; color: var(--ai-accent); font-weight: 600; font-size: .92rem; }
+.ai-module p { margin: 0 0 .6rem 0; opacity: .88; font-size: .93rem; }
+.ai-module .ai-badges { margin-bottom: .55rem; }
+.ai-module .ai-badges .ai-badge { margin-bottom: .3rem; }
+.ai-module ul { margin: 0; padding-left: 1.1rem; font-size: .9rem; opacity: .9; }
+.ai-module li { margin-bottom: .15rem; }
 
 div[data-testid="stMetric"] {
   border: 1px solid rgba(128,128,128,.25); border-radius: var(--ai-radius);

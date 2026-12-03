@@ -3,14 +3,17 @@
 Projekt për lëndën **Inteligjenca Artificiale**. Katër probleme zgjidhen me katër teknika të IA-së
 në një aplikacion interaktiv Streamlit.
 
-| # | Problemi | Teknika | Statusi |
+| # | Problemi | Teknika | Raporti |
 |---|----------|---------|---------|
-| 1 | Blocked N-Queens | A* Search (4 heuristika) | ✅ gati – [raporti](docs/nqueens_report.md) |
-| 2 | SAT – Party Seating | SAT (CNF + PySAT) | ✅ gati – [raporti](docs/sat_report.md) |
-| 3 | Killer Sudoku | Constraint Programming | në zhvillim |
-| 4 | Torso Decompositions | Metaheuristika / Local Search | në zhvillim |
+| 1 | Blocked N-Queens | A* Search, 3 heuristika + 1 heuristikë admissible e propozuar | [nqueens_report.md](docs/nqueens_report.md) |
+| 2 | SAT – Party Seating | Formulë SAT në CNF, zgjidhur me PySAT | [sat_report.md](docs/sat_report.md) |
+| 3 | Killer Sudoku | CSP: backtracking, MRV, Degree, LCV, Forward Checking, propagim | [killer_sudoku_report.md](docs/killer_sudoku_report.md) |
+| 4 | Torso Decompositions (ESA SpOC-3) | Metaheuristika: Hill Climbing, Simulated Annealing, Tabu Search, GA | [torso_report.md](docs/torso_report.md) |
 
 ## Instalimi dhe ekzekutimi
+
+Kërkohet **Python 3.14**. Versionet në `requirements.txt` janë saktësisht ato me të cilat projekti u
+testua. Një instalim nga zero në një mjedis të ri kalon të gjitha testet.
 
 ```bash
 python -m venv .venv
@@ -38,8 +41,9 @@ ui/                         Ndërfaqja grafike
   theme.py                  Stili CSS
   pages/                    Një faqe për secilin modul + dashboard
 tests/                      pytest: bërthama e përbashkët, smoke test i faqeve, testet e moduleve
-scripts/                    Skripte eksperimentesh (nqueens_benchmark.py, sat_benchmark.py)
+scripts/                    Skripte eksperimentesh (nqueens_, sat_, killer_, torso_benchmark.py)
 docs/                       Raportet e moduleve
+data/spoc3_torso/           Instancat zyrtare të SpOC-3 (GPL-3.0, ESA ACT)
 .streamlit/config.toml      Tema e Streamlit
 ```
 
@@ -60,4 +64,4 @@ docs/                       Raportet e moduleve
 1. Implementohet logjika në `ai_solver/<moduli>/` duke kthyer `SolverResult`.
 2. Faqja `ui/pages/<moduli>_page.py` përdor komponentët nga `ui/components.py`.
 3. Shtohen testet në `tests/test_<moduli>.py` (përfshirë rastet pa zgjidhje).
-4. Në `ui/registry.py` vendoset `ready=True`.
+4. Moduli regjistrohet në `ui/registry.py` (shfaqet automatikisht në menynë anësore dhe në dashboard).
